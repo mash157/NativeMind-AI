@@ -1,0 +1,53 @@
+# NativeMind Render Configuration
+# =================================
+# Deploys the FastAPI backend with PostgreSQL.
+# The frontend is deployed separately on Vercel.
+#
+# Required environment variables (set in Render dashboard):
+#   JWT_SECRET_KEY    — A strong, unique secret (generate with: python -c "import secrets; print(secrets.token_urlsafe(64))")
+#   DATABASE_URL      — Auto-set by Render's PostgreSQL service
+#   CORS_ORIGINS      — Your Vercel frontend URL, e.g. ["https://your-app.vercel.app"]
+#   AI_PROVIDER       — "cloud" for production
+#   CLOUD_AI_API_KEY  — Your cloud AI API key
+#   CLOUD_AI_BASE_URL — Your cloud AI API endpoint (e.g. https://api.openai.com/v1)
+#   CLOUD_AI_MODEL    — Text model (e.g. gpt-4o-mini)
+#   CLOUD_AI_VISION_MODEL — Vision model (e.g. gpt-4o-mini)
+
+services:
+  - type: web
+    name: nativemind-api
+    runtime: python
+    plan: free
+    # Python version is set via runtime.txt (python-3.11.9)
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: AI_PROVIDER
+        value: cloud
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nativemind-db
+          property: connectionString
+      - key: CORS_ORIGINS
+        sync: false
+      - key: CLOUD_AI_API_KEY
+        sync: false
+      - key: CLOUD_AI_BASE_URL
+        sync: false
+      - key: CLOUD_AI_MODEL
+        value: gpt-4o-mini
+      - key: CLOUD_AI_VISION_MODEL
+        value: gpt-4o-mini
+    healthCheckPath: /api/health
+
+databases:
+  - name: nativemind-db
+    plan: free
+    databaseName: nativemind
+    ipAllowList: []

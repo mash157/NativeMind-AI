@@ -1,0 +1,16 @@
+{
+  "name": "NativeMind",
+  "short_name": "NativeMind",
+  "description": "Your Intelligence. Anywhere. A private AI workspace.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090A0D",
+  "theme_color": "#090A0D",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

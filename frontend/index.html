@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#090A0D" />
+    <meta name="description" content="NativeMind — Your Intelligence. Anywhere." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>NativeMind</title>
+  </head>
+  <body>
+    <script>
+      (function() {
+        var s = localStorage.getItem('nm-font-size');
+        if (s === 'small' || s === 'medium' || s === 'large') {
+          document.documentElement.setAttribute('data-font-size', s);
+        }
+        var t = localStorage.getItem('nm-theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
